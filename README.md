@@ -15,6 +15,8 @@ commande, attendre…) et des **tests** (si le fichier existe, si le dossier exi
 confirmation, si le fichier contient, si le dossier est vide…), enchaînés selon leur
 résultat : chaque action a une entrée et deux sorties, **✔ si OK** et **✖ si KO**.
 
+![](capture.png)
+
 ## Lancement
 
 | Lancement | Effet |

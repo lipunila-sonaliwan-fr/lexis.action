@@ -62,7 +62,7 @@ finsi
 
 procedure ACCUEIL
   globale fenacc, acc_liste, acc_recents
-  fenacc = ui.fenetre{titre = "Action!", largeur = 620, hauteur = 520, disposition = "bordure"}
+  fenacc = ui.fenetre{titre = "Action!", largeur = 620, hauteur = 520, disposition = "bordure", densité="compacte"}
   fenacc.surfermeture = @ACCUEIL_FERME
   fenacc.surdepot = @DEPOT
   locale haut = fenacc:ajouter(ui.rangee())
@@ -74,7 +74,12 @@ procedure ACCUEIL
     logo.hauteurfixe = 72
   finsi
   locale titre_ = haut:ajouter(ui.markdown{texte = "# Action!" + car(10) + car(10) + ;
-    "Scénarios de tâches et de tests, enchaînés selon leur résultat (OK / KO).", ajuster = vrai})
+    "Scénarios de tâches et de tests, enchaînés selon leur résultat (OK / KO).\\" + car(10) +
+    "Tous droits réservés 2026 - Jean-Marc QUÉRÉ\\" + car(10) +
+    "⛶ https://sonaliwan.fr  ✉ metalab(at)sonaliwan.fr\\" + car(10) +
+    "SIRET 13033319800013"
+   , ajuster = vrai})
+
   titre_.poids = 1
   locale boutons = fenacc:ajouter(ui.colonne())
   boutons.ancrage = "haut"
