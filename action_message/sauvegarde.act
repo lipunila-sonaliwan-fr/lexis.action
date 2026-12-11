@@ -1,0 +1,82 @@
+{
+ "FORMAT": "Action!",
+ "VERSION": 1,
+ "NOM": "sauvegarde",
+ "PREMIER": "N1",
+ "DEPART": {
+  "X": 40,
+  "Y": 60
+ },
+ "ACTIONS": [
+  {
+   "ID": "N1",
+   "TYPE": "dossierexiste",
+   "PARAMS": {
+    "CHEMIN": "{perso}/Documents"
+   },
+   "OK": "N2",
+   "KO": "N5",
+   "X": 260,
+   "Y": 60
+  },
+  {
+   "ID": "N2",
+   "TYPE": "compresser",
+   "PARAMS": {
+    "SOURCE": "{perso}/Documents",
+    "ARCHIVE": "{scenario}/sauvegarde-{date}.zip"
+   },
+   "OK": "N3",
+   "KO": "",
+   "X": 560,
+   "Y": 60
+  },
+  {
+   "ID": "N3",
+   "TYPE": "fichierexiste",
+   "PARAMS": {
+    "CHEMIN": "{scenario}/sauvegarde-{date}.zip"
+   },
+   "OK": "N4",
+   "KO": "N6",
+   "X": 860,
+   "Y": 60
+  },
+  {
+   "ID": "N4",
+   "TYPE": "ecrire",
+   "PARAMS": {
+    "FICHIER": "{scenario}/journal.txt",
+    "TEXTE": "Sauvegarde du {date} à {heure}",
+    "MODE": "ajouter"
+   },
+   "OK": "",
+   "KO": "",
+   "X": 1160,
+   "Y": 60
+  },
+  {
+   "ID": "N5",
+   "TYPE": "creerdossier",
+   "PARAMS": {
+    "DOSSIER": "{perso}/Documents"
+   },
+   "OK": "N2",
+   "KO": "",
+   "X": 560,
+   "Y": 260
+  },
+  {
+   "ID": "N6",
+   "TYPE": "lib:message",
+   "PARAMS": {
+    "TEXTE": "Archive absente !",
+    "TITRE": "Action!"
+   },
+   "OK": "",
+   "KO": "",
+   "X": 1160,
+   "Y": 260
+  }
+ ]
+}
